@@ -3,422 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git Commands Learning Repository</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
-            color: #c9d1d9;
-            line-height: 1.6;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding: 20px;
-            border-bottom: 1px solid #30363d;
-        }
-        
-        h1 {
-            color: #58a6ff;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            color: #8b949e;
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-        }
-        
-        .git-logo {
-            font-size: 4rem;
-            margin: 20px 0;
-            color: #f05033;
-        }
-        
-        .content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-        
-        @media (max-width: 768px) {
-            .content {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .card {
-            background: #161b22;
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            border: 1px solid #30363d;
-            transition: transform 0.3s ease;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .card h2 {
-            color: #58a6ff;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #30363d;
-            padding-bottom: 10px;
-        }
-        
-        .command {
-            background: #0d1117;
-            padding: 15px;
-            border-radius: 6px;
-            margin: 15px 0;
-            border-left: 4px solid #58a6ff;
-        }
-        
-        .command code {
-            color: #c9d1d9;
-            font-family: 'Courier New', monospace;
-            display: block;
-            white-space: pre-wrap;
-        }
-        
-        .explanation {
-            margin: 15px 0;
-            color: #8b949e;
-        }
-        
-        .terminal {
-            background: #0d1117;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 20px 0;
-            font-family: 'Courier New', monospace;
-            color: #c9d1d9;
-            overflow: auto;
-            max-height: 300px;
-        }
-        
-        .terminal .prompt {
-            color: #58a6ff;
-        }
-        
-        .terminal .command {
-            color: #c9d1d9;
-        }
-        
-        .terminal .output {
-            color: #8b949e;
-        }
-        
-        .workflow {
-            margin: 30px 0;
-        }
-        
-        .workflow-steps {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            margin: 20px 0;
-        }
-        
-        .step {
-            width: 100px;
-            text-align: center;
-            margin: 10px;
-        }
-        
-        .step-number {
-            background: #58a6ff;
-            color: #0d1117;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 10px;
-            font-weight: bold;
-        }
-        
-        .step-text {
-            font-size: 0.9rem;
-        }
-        
-        .repo-link {
-            display: block;
-            text-align: center;
-            margin: 40px 0;
-            padding: 15px;
-            background: #161b22;
-            border-radius: 8px;
-            color: #58a6ff;
-            text-decoration: none;
-            font-weight: bold;
-            border: 1px solid #30363d;
-            transition: all 0.3s ease;
-        }
-        
-        .repo-link:hover {
-            background: #58a6ff;
-            color: #0d1117;
-        }
-        
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            border-top: 1px solid #30363d;
-            color: #8b949e;
-        }
-    </style>
+    <title>React Learning Outcomes - HTML/CSS/JS Version</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="git-logo">&#9095;</div>
-            <h1>Git Commands Learning Repository</h1>
-            <p class="subtitle">A practical guide to essential Git commands and workflows</p>
-        </header>
+    <div id="app">
+        <nav class="navbar">
+            <h1>React Learning</h1>
+            <div class="nav-links">
+                <button onclick="showSection('home')">Home</button>
+                <button onclick="showSection('virtual-dom')">Virtual DOM</button>
+                <button onclick="showSection('state-props')">State & Props</button>
+                <button onclick="showSection('jsx')">JSX</button>
+                <button onclick="showSection('components')">Components</button>
+                <button onclick="showSection('events')">Events</button>
+            </div>
+        </nav>
         
-        <div class="content">
-            <div class="card">
-                <h2>Repository Basics</h2>
-                <div class="command">
-                    <code>git init</code>
-                </div>
-                <div class="explanation">
-                    Initialize a new Git repository in the current directory.
-                </div>
-                
-                <div class="command">
-                    <code>git clone &lt;repository_url&gt;</code>
-                </div>
-                <div class="explanation">
-                    Create a copy of an existing repository from a remote source.
-                </div>
-                
-                <div class="command">
-                    <code>git status</code>
-                </div>
-                <div class="explanation">
-                    Show the working tree status - which files are changed, staged, or untracked.
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2>Branching</h2>
-                <div class="command">
-                    <code>git branch &lt;branch_name&gt;</code>
-                </div>
-                <div class="explanation">
-                    Create a new branch with the specified name.
-                </div>
-                
-                <div class="command">
-                    <code>git checkout &lt;branch_name&gt;</code>
-                </div>
-                <div class="explanation">
-                    Switch to the specified branch.
-                </div>
-                
-                <div class="command">
-                    <code>git checkout -b &lt;branch_name&gt;</code>
-                </div>
-                <div class="explanation">
-                    Create a new branch and immediately switch to it.
-                </div>
-                
-                <div class="command">
-                    <code>git branch -m &lt;new_name&gt;</code>
-                </div>
-                <div class="explanation">
-                    Rename the current branch.
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2>Committing Changes</h2>
-                <div class="command">
-                    <code>git add &lt;file&gt;</code>
-                </div>
-                <div class="explanation">
-                    Add a file to the staging area.
-                </div>
-                
-                <div class="command">
-                    <code>git add .</code>
-                </div>
-                <div class="explanation">
-                    Add all changed files to the staging area.
-                </div>
-                
-                <div class="command">
-                    <code>git commit -m "Commit message"</code>
-                </div>
-                <div class="explanation">
-                    Commit the staged changes with a descriptive message.
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2>Remote Operations</h2>
-                <div class="command">
-                    <code>git push &lt;remote&gt; &lt;branch&gt;</code>
-                </div>
-                <div class="explanation">
-                    Push local commits to a remote repository.
-                </div>
-                
-                <div class="command">
-                    <code>git pull &lt;remote&gt; &lt;branch&gt;</code>
-                </div>
-                <div class="explanation">
-                    Fetch from and integrate with another repository or local branch.
-                </div>
-                
-                <div class="command">
-                    <code>git fetch &lt;remote&gt;</code>
-                </div>
-                <div class="explanation">
-                    Download objects and refs from another repository.
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2>Merging & Pull Requests</h2>
-                <div class="command">
-                    <code>git merge &lt;branch&gt;</code>
-                </div>
-                <div class="explanation">
-                    Join two or more development histories together.
-                </div>
-                
-                <div class="command">
-                    <code>git rebase &lt;branch&gt;</code>
-                </div>
-                <div class="explanation">
-                    Reapply commits on top of another base tip.
-                </div>
-                
-                <div class="explanation">
-                    Pull requests are created on GitHub/GitLab to propose changes and discuss them before merging into the main branch.
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2>Reverting Changes</h2>
-                <div class="command">
-                    <code>git revert &lt;commit&gt;</code>
-                </div>
-                <div class="explanation">
-                    Create a new commit that undoes the changes of a previous commit.
-                </div>
-                
-                <div class="command">
-                    <code>git reset &lt;file&gt;</code>
-                </div>
-                <div class="explanation">
-                    Unstage a file while preserving the changes in working directory.
-                </div>
-                
-                <div class="command">
-                    <code>git reset --hard &lt;commit&gt;</code>
-                </div>
-                <div class="explanation">
-                    Reset current HEAD to the specified state (use with caution!).
-                </div>
-            </div>
-        </div>
-        
-        <div class="workflow">
-            <h2>Typical Git Workflow</h2>
-            <div class="workflow-steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-text">Clone Repo</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-text">Create Branch</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-text">Make Changes</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-text">Stage & Commit</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">5</div>
-                    <div class="step-text">Push Changes</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">6</div>
-                    <div class="step-text">Create PR</div>
-                </div>
-                <div class="step">
-                    <div class="step-number">7</div>
-                    <div class="step-text">Review & Merge</div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="terminal">
-            <div class="prompt">user@dev:~$ <span class="command">git clone https://github.com/example/repo.git</span></div>
-            <div class="output">Cloning into 'repo'...</div>
-            <div class="output">remote: Enumerating objects: 15, done.</div>
-            <div class="output">remote: Counting objects: 100% (15/15), done.</div>
-            <div class="output">remote: Compressing objects: 100% (10/10), done.</div>
-            <div class="output">remote: Total 15 (delta 3), reused 12 (delta 2), pack-reused 0</div>
-            <div class="output">Receiving objects: 100% (15/15), done.</div>
-            <div class="output">Resolving deltas: 100% (3/3), done.</div>
-            
-            <div class="prompt">user@dev:~$ <span class="command">cd repo</span></div>
-            
-            <div class="prompt">user@dev:~/repo$ <span class="command">git checkout -b new-feature</span></div>
-            <div class="output">Switched to a new branch 'new-feature'</div>
-            
-            <div class="prompt">user@dev:~/repo$ <span class="command">git add .</span></div>
-            
-            <div class="prompt">user@dev:~/repo$ <span class="command">git commit -m "Add new feature"</span></div>
-            <div class="output">[new-feature a1b2c3d] Add new feature</div>
-            <div class="output"> 1 file changed, 15 insertions(+)</div>
-            
-            <div class="prompt">user@dev:~/repo$ <span class="command">git push origin new-feature</span></div>
-            <div class="output">Enumerating objects: 5, done.</div>
-            <div class="output">Counting objects: 100% (5/5), done.</div>
-            <div class="output">Writing objects: 100% (3/3), 450 bytes | 450.00 KiB/s, done.</div>
-            <div class="output">Total 3 (delta 0), reused 0 (delta 0)</div>
-            <div class="output">remote: </div>
-            <div class="output">remote: Create a pull request for 'new-feature' on GitHub by visiting:</div>
-            <div class="output">remote: https://github.com/example/repo/pull/new/new-feature</div>
-            <div class="output">remote: </div>
-            <div class="output">To https://github.com/example/repo.git</div>
-            <div class="output"> * [new branch]      new-feature -> new-feature</div>
-        </div>
-        
-        <a href="https://github.com/ABDUL-1000" class="repo-link">View the Actual Repository on GitHub</a>
-        
-        <footer>
-            <p>Created as part of Git learning outcomes demonstration</p>
-            <p>Includes: Creating repos, cloning, branching, committing, pushing, pulling, fetching, merging, and more</p>
-        </footer>
+        <main class="main-content" id="main-content">
+            <!-- Content will be dynamically inserted here -->
+        </main>
     </div>
+
+    <!-- Component Templates -->
+    <template id="functional-component-template">
+        <div class="functional-component">
+            <h4>Functional Component (Simulated)</h4>
+            <p id="func-message">Hello from Functional Component!</p>
+            <p>Count: <span id="func-count">0</span></p>
+            <button onclick="incrementFuncCount()">Increment Count</button>
+            <button onclick="changeFuncMessage()">Change Message</button>
+        </div>
+    </template>
+
+    <template id="class-component-template">
+        <div class="class-component">
+            <h4>Class Component (Simulated)</h4>
+            <p id="class-message">Hello from Class Component!</p>
+            <p>Count: <span id="class-count">0</span></p>
+            <button onclick="incrementClassCount()">Increment Count</button>
+            <button onclick="changeClassMessage()">Change Message</button>
+        </div>
+    </template>
+
+    <template id="user-card-template">
+        <div class="user-card">
+            <h4>{{name}}</h4>
+            <p>Age: {{age}}</p>
+            <p>Role: {{role}}</p>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
 </body>
 </html>
